@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Intuition Starters - Set 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #f5576c;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .intro {
+            background: #fff5f7;
+            padding: 20px;
+            border-left: 4px solid #f5576c;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.2);
+            border-color: #f5576c;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #f5576c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .question-visual {
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .reveal-button {
+            background: #f5576c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 15px auto;
+        }
+
+        .reveal-button:hover {
+            background: #f093fb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .reveal-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .answer-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f7ff;
+            border-left: 4px solid #4caf50;
+            border-radius: 8px;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-section.show {
+            display: block;
+        }
+
+        .thinking-prompt {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .answer-header {
+            font-size: 1.3em;
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .explanation {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .key-insight {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .key-insight strong {
+            color: #2e7d32;
+        }
+
+        .polya-note {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #1565c0;
+        }
+
+        .progress {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-weight: bold;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .grid-visual {
+            display: inline-block;
+            background: #fff5f7;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            line-height: 1.4;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        table {
+            margin: 15px auto;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+
+        tr:first-child {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mathematical Intuition Starters - Set 2</h1>
+        <p class="subtitle">More Patterns, More Problem-Solving, More Discovery</p>
+
+        <div class="intro">
+            <strong>Remember Pólya's Approach:</strong> Think first, calculate second. 
+            Look for patterns. Try simple cases. Draw pictures. Ask "Does this make sense?" 
+            The journey matters more than the destination.
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1: The Penny Pyramid</span>
+            <div class="question-text">
+                You're stacking pennies in a pyramid. The bottom row has 12 pennies, 
+                the next row up has 11, then 10, and so on, until the top has just 1 penny.
+                <br><br>
+                How many pennies in total?
+            </div>
+            <div class="thinking-prompt">
+                🤔 This looks similar to the staircase problem, but different. What's the sum 1+2+3+...+12?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(1)">Reveal Answer</button>
+            <div id="answer1" class="answer-section">
+                <div class="answer-header">✓ Answer: 78 pennies</div>
+                <div class="explanation">
+                    <strong>Method 1: Add them up</strong>
+                    <p style="margin-top: 10px;">
+                        1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12 = <strong>78</strong>
+                    </p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Method 2: Pairing trick</strong>
+                    <div class="question-visual">
+                        (1 + 12) = 13<br>
+                        (2 + 11) = 13<br>
+                        (3 + 10) = 13<br>
+                        (4 + 9) = 13<br>
+                        (5 + 8) = 13<br>
+                        (6 + 7) = 13
+                    </div>
+                    <p>That's 6 pairs, each summing to 13</p>
+                    <p>Total: 6 × 13 = <strong>78</strong> ✓</p>
+
+                    <strong style="display: block; margin-top: 20px;">Method 3: Formula</strong>
+                    <p style="margin-top: 10px;">
+                        Using n(n+1)/2 with n = 12:<br>
+                        12 × 13 ÷ 2 = 156 ÷ 2 = <strong>78</strong> ✓
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>Visual Understanding:</strong> Imagine doubling the pyramid and flipping one copy 
+                    to make a rectangle. You'd have a 12×13 rectangle, which is double the pyramid. 
+                    So the pyramid is (12×13)/2 = 78.
+                    <br><br>
+                    This visualization is why the formula works!
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Have I used all the information?" The formula n(n+1)/2 
+                    appears everywhere - handshakes, staircases, pyramids. Recognizing this pattern saves time.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2: The Chessboard Challenge</span>
+            <div class="question-text">
+                How many squares are there on a standard 8×8 chessboard?
+                <br><br>
+                (Hint: Don't just say 64! Count ALL squares - 1×1, 2×2, 3×3, etc.)
+            </div>
+            <div class="thinking-prompt">
+                🤔 Start small: How many squares on a 2×2 board? A 3×3 board? Look for a pattern.
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(2)">Reveal Answer</button>
+            <div id="answer2" class="answer-section">
+                <div class="answer-header">✓ Answer: 204 squares</div>
+                <div class="explanation">
+                    <strong>Breaking It Down by Size:</strong>
+                    <ul>
+                        <li><strong>1×1 squares:</strong> 8 × 8 = 64</li>
+                        <li><strong>2×2 squares:</strong> 7 × 7 = 49 (can fit 7 across, 7 down)</li>
+                        <li><strong>3×3 squares:</strong> 6 × 6 = 36</li>
+                        <li><strong>4×4 squares:</strong> 5 × 5 = 25</li>
+                        <li><strong>5×5 squares:</strong> 4 × 4 = 16</li>
+                        <li><strong>6×6 squares:</strong> 3 × 3 = 9</li>
+                        <li><strong>7×7 squares:</strong> 2 × 2 = 4</li>
+                        <li><strong>8×8 squares:</strong> 1 × 1 = 1</li>
+                    </ul>
+                    
+                    <p style="margin-top: 15px;">
+                        <strong>Total:</strong> 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1
+                    </p>
+                    
+                    <p>Notice anything? These are all perfect squares!</p>
+                    <p>= 8² + 7² + 6² + 5² + 4² + 3² + 2² + 1²</p>
+                    <p>= <strong>204 squares</strong></p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Pattern:</strong> For an n×n board, the number of squares is:
+                    <br><br>
+                    1² + 2² + 3² + ... + n²
+                    <br><br>
+                    This sum has its own formula: <code>n(n+1)(2n+1)/6</code>
+                    <br><br>
+                    For n=8: 8 × 9 × 17 ÷ 6 = 1224 ÷ 6 = 204 ✓
+                    <br><br>
+                    <strong>Try it:</strong> A 3×3 board has 1² + 2² + 3² = 1 + 4 + 9 = 14 squares!
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Solve a simpler problem first." Starting with a 2×2 or 3×3 
+                    board makes the pattern obvious. Then scale up to 8×8 with confidence.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3: The Mysterious Average</span>
+            <div class="question-text">
+                Five numbers have an average of 60.
+                <br>
+                Four of those numbers are: 55, 62, 58, and 71.
+                <br><br>
+                What is the fifth number?
+            </div>
+            <div class="thinking-prompt">
+                🤔 What does "average of 60" tell you about the total sum?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(3)">Reveal Answer</button>
+            <div id="answer3" class="answer-section">
+                <div class="answer-header">✓ Answer: 54</div>
+                <div class="explanation">
+                    <strong>Working from the Average:</strong>
+                    <p style="margin-top: 10px;">
+                        If 5 numbers have an average of 60, their total sum must be:
+                        <br>
+                        5 × 60 = <strong>300</strong>
+                    </p>
+                    
+                    <p style="margin-top: 15px;">
+                        We know four of the numbers:
+                        <br>
+                        55 + 62 + 58 + 71 = 246
+                    </p>
+                    
+                    <p style="margin-top: 15px;">
+                        So the fifth number must be:
+                        <br>
+                        300 - 246 = <strong>54</strong>
+                    </p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Check:</strong>
+                    <p style="margin-top: 10px;">
+                        (55 + 62 + 58 + 71 + 54) ÷ 5 = 300 ÷ 5 = 60 ✓
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Key Insight:</strong> Average = Sum ÷ Count
+                    <br><br>
+                    Which means: Sum = Average × Count
+                    <br><br>
+                    This "working backwards" technique is powerful. If you know the average and the count, 
+                    you can find the sum. If you know most of the numbers and the sum, you can find the missing one.
+                    <br><br>
+                    <strong>Real-world use:</strong> "I need an average of 80% on 4 tests. I got 75%, 82%, and 78% 
+                    on the first three. What do I need on test 4?"
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Can you work backwards?" Sometimes the easiest path is to 
+                    start from the desired result and work back to what you need.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4: The Locker Problem</span>
+            <div class="question-text">
+                There are 100 lockers, all closed. 
+                <br><br>
+                Student 1 opens every locker.<br>
+                Student 2 closes every 2nd locker (2, 4, 6, 8...).<br>
+                Student 3 changes every 3rd locker (opens if closed, closes if open).<br>
+                Student 4 changes every 4th locker.<br>
+                ...and so on until Student 100 changes locker 100.
+                <br><br>
+                Which lockers are left <strong>open</strong> at the end?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Try it with just 10 lockers first. Which ones end up open? What's special about those numbers?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(4)">Reveal Answer</button>
+            <div id="answer4" class="answer-section">
+                <div class="answer-header">✓ Answer: Lockers 1, 4, 9, 16, 25, 36, 49, 64, 81, 100</div>
+                <div class="explanation">
+                    <strong>The Pattern:</strong>
+                    <p style="margin-top: 10px;">
+                        The open lockers are: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100
+                    </p>
+                    <p>These are all perfect squares!</p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Why Perfect Squares?</strong>
+                    <p style="margin-top: 10px;">
+                        A locker gets toggled by student <em>n</em> if <em>n</em> is a divisor of the locker number.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Example - Locker 12:</strong><br>
+                        Divisors: 1, 2, 3, 4, 6, 12 (6 divisors - even number)<br>
+                        Toggled 6 times: open, close, open, close, open, <strong>close</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Example - Locker 16:</strong><br>
+                        Divisors: 1, 2, 4, 8, 16 (5 divisors - odd number!)<br>
+                        Toggled 5 times: open, close, open, close, <strong>open</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Most numbers have an even number of divisors (they come in pairs).<br>
+                        Perfect squares have an odd number (because one divisor pairs with itself: √16 × √16 = 16)
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Deep Mathematics:</strong> A locker ends up open if and only if it has an 
+                    <strong>odd number of divisors</strong>.
+                    <br><br>
+                    Only perfect squares have an odd number of divisors!
+                    <br><br>
+                    Why? Divisors come in pairs: if <em>d</em> divides <em>n</em>, so does <em>n/d</em>.
+                    For perfect squares, one divisor pairs with itself (the square root).
+                    <br><br>
+                    16: (1,16), (2,8), (4,4) ← 4 pairs with itself!
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Examine special cases." Testing locker 12 vs locker 16 
+                    reveals why perfect squares behave differently. The pattern becomes clear through examples.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">Question 5: The Number Trick</span>
+            <div class="question-text">
+                Pick any number. Multiply by 3. Add 6. Divide by 3. Subtract your original number.
+                <br><br>
+                What do you get? Will this always work? Why?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Try it with 5, then 10, then 27. What happens each time? Can you explain it with algebra?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(5)">Reveal Answer</button>
+            <div id="answer5" class="answer-section">
+                <div class="answer-header">✓ Answer: You always get 2</div>
+                <div class="explanation">
+                    <strong>Testing Examples:</strong>
+                    <p style="margin-top: 10px;">
+                        <strong>Start with 5:</strong><br>
+                        5 × 3 = 15<br>
+                        15 + 6 = 21<br>
+                        21 ÷ 3 = 7<br>
+                        7 - 5 = <strong>2</strong>
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Start with 10:</strong><br>
+                        10 × 3 = 30<br>
+                        30 + 6 = 36<br>
+                        36 ÷ 3 = 12<br>
+                        12 - 10 = <strong>2</strong>
+                    </p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Why Does This Always Work?</strong>
+                    <p style="margin-top: 10px;">
+                        Let's call your starting number <em>x</em>. Follow the steps:
+                    </p>
+                    <ol style="margin-left: 30px; margin-top: 10px;">
+                        <li>Multiply by 3: <code>3x</code></li>
+                        <li>Add 6: <code>3x + 6</code></li>
+                        <li>Divide by 3: <code>(3x + 6)/3 = x + 2</code></li>
+                        <li>Subtract original number: <code>(x + 2) - x = 2</code></li>
+                    </ol>
+                    <p style="margin-top: 15px;">
+                        The <em>x</em> cancels out! You're left with just 2, no matter what you started with.
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>Algebra Reveals the Trick:</strong> When you use algebra, you can see through the 
+                    "magic." The multiply-by-3 and divide-by-3 almost cancel, but the +6 divided by 3 leaves +2.
+                    <br><br>
+                    <strong>Design your own trick:</strong><br>
+                    Pick any number → multiply by 4 → add 8 → divide by 4 → subtract original<br>
+                    You'll always get 2 (because 8÷4 = 2)
+                    <br><br>
+                    Or: multiply by 5 → add 15 → divide by 5 → subtract original → always get 3!
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Introduce suitable notation." Using <em>x</em> for the 
+                    unknown number lets us see the structure. Algebra isn't just for solving - it's for understanding.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">Question 6: The Calendar Pattern</span>
+            <div class="question-text">
+                Look at any month on a calendar. Pick a 3×3 square of dates (9 dates total).
+                <br><br>
+                Add the four corner numbers. Add the middle number and multiply by 4.
+                <br><br>
+                What do you notice? Will this pattern always work?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Try it! Pick any 3×3 block of calendar dates and test it. Then try to explain why it works.
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(6)">Reveal Answer</button>
+            <div id="answer6" class="answer-section">
+                <div class="answer-header">✓ Answer: They're always equal!</div>
+                <div class="explanation">
+                    <strong>Example - Using dates 8-10, 15-17, 22-24:</strong>
+                    <div class="grid-visual">
+                        8   9  10<br>
+                        15  16  17<br>
+                        22  23  24
+                    </div>
+                    <p style="margin-top: 15px;">
+                        <strong>Four corners:</strong> 8 + 10 + 22 + 24 = <strong>64</strong><br>
+                        <strong>Middle × 4:</strong> 16 × 4 = <strong>64</strong>
+                    </p>
+                    <p style="margin-top: 15px;">They're the same!</p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Why Does This Work?</strong>
+                    <p style="margin-top: 10px;">
+                        Let's say the middle number is <em>n</em>. Then the 3×3 grid looks like:
+                    </p>
+                    <div class="grid-visual">
+                        (n-8)  (n-7)  (n-6)<br>
+                        (n-1)    n    (n+1)<br>
+                        (n+6)  (n+7)  (n+8)
+                    </div>
+                    <p style="margin-top: 15px;">
+                        <strong>Four corners:</strong><br>
+                        (n-8) + (n-6) + (n+6) + (n+8)<br>
+                        = n - 8 + n - 6 + n + 6 + n + 8<br>
+                        = 4n + (-8 - 6 + 6 + 8)<br>
+                        = 4n + 0<br>
+                        = <strong>4n</strong>
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Middle × 4:</strong> n × 4 = <strong>4n</strong>
+                    </p>
+                    <p>Perfect match! The +8, -8, +6, -6 all cancel out.</p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Beautiful Symmetry:</strong> Calendar grids have perfect arithmetic symmetry. 
+                    Each row increases by 7 (one week). Moving right adds 1, moving down adds 7.
+                    <br><br>
+                    This creates patterns everywhere:
+                    <ul>
+                        <li>Sum of any row is 3 times the middle number</li>
+                        <li>Sum of any column is also 3 times the middle number</li>
+                        <li>The four corners balance the four non-corner edges</li>
+                    </ul>
+                    <br>
+                    <strong>Try this:</strong> Sum all 9 numbers. Is it always 9 times the middle? (Yes!)
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Look for symmetry and invariants." The calendar's structure 
+                    creates mathematical patterns that are hidden until you look for them systematically.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card">
+            <span class="question-number">Question 7: The Folded Paper</span>
+            <div class="question-text">
+                A piece of paper is 0.1 mm thick. You fold it in half, then fold it in half again, 
+                and keep folding.
+                <br><br>
+                How many times would you need to fold it to make it thicker than 1 meter?
+                <br>
+                (1 meter = 1000 mm)
+            </div>
+            <div class="thinking-prompt">
+                🤔 Each fold doubles the thickness. After 1 fold: 0.2mm. After 2 folds: 0.4mm. 
+                See the pattern? This grows FAST!
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(7)">Reveal Answer</button>
+            <div id="answer7" class="answer-section">
+                <div class="answer-header">✓ Answer: 14 folds</div>
+                <div class="explanation">
+                    <strong>Tracking the Thickness:</strong>
+                    <table>
+                        <tr>
+                            <td>Folds</td>
+                            <td>Thickness (mm)</td>
+                        </tr>
+                        <tr><td>0</td><td>0.1</td></tr>
+                        <tr><td>1</td><td>0.2</td></tr>
+                        <tr><td>2</td><td>0.4</td></tr>
+                        <tr><td>3</td><td>0.8</td></tr>
+                        <tr><td>4</td><td>1.6</td></tr>
+                        <tr><td>5</td><td>3.2</td></tr>
+                        <tr><td>6</td><td>6.4</td></tr>
+                        <tr><td>7</td><td>12.8</td></tr>
+                        <tr><td>8</td><td>25.6</td></tr>
+                        <tr><td>9</td><td>51.2</td></tr>
+                        <tr><td>10</td><td>102.4</td></tr>
+                        <tr><td>11</td><td>204.8</td></tr>
+                        <tr><td>12</td><td>409.6</td></tr>
+                        <tr><td>13</td><td>819.2</td></tr>
+                        <tr style="background: #e8f5e9;"><td><strong>14</strong></td><td><strong>1638.4</strong></td></tr>
+                    </table>
+                    <p style="margin-top: 15px;">
+                        After 13 folds: 819.2 mm (less than 1000 mm)<br>
+                        After 14 folds: 1638.4 mm (more than 1000 mm) ✓
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Power of Exponential Growth:</strong> Each fold doubles the thickness, so after 
+                    <em>n</em> folds, the thickness is <code>0.1 × 2<sup>n</sup></code> mm.
+                    <br><br>
+                    <strong>Mind-blowing fact:</strong> After 42 folds, the thickness would be about 440,000 km 
+                    - enough to reach the Moon! (Of course, you can't actually fold paper that many times.)
+                    <br><br>
+                    <strong>Why can't you fold paper more than ~7 times?</strong> Physical limitation - the paper 
+                    becomes too thick and the width becomes too small. But mathematically, exponential growth is relentless.
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Make a table of values." When dealing with sequences that 
+                    grow (or shrink) by multiplication, a table reveals the pattern clearly.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+            <span class="question-number">Question 8: The Pizza Cuts</span>
+            <div class="question-text">
+                What's the maximum number of pieces you can create with 4 straight cuts across a circular pizza?
+                <br><br>
+                (Cuts can cross each other, but each cut must go all the way across the pizza)
+            </div>
+            <div class="thinking-prompt">
+                🤔 Start with fewer cuts. 1 cut gives 2 pieces. 2 cuts can give 4 pieces. 3 cuts? 
+                How do you maximize pieces?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(8)">Reveal Answer</button>
+            <div id="answer8" class="answer-section">
+                <div class="answer-header">✓ Answer: 11 pieces</div>
+                <div class="explanation">
+                    <strong>Building Up:</strong>
+                    <ul>
+                        <li><strong>0 cuts:</strong> 1 piece (the whole pizza)</li>
+                        <li><strong>1 cut:</strong> 2 pieces (adds 1 piece)</li>
+                        <li><strong>2 cuts:</strong> 4 pieces (2nd cut adds 2 pieces if it crosses the 1st)</li>
+                        <li><strong>3 cuts:</strong> 7 pieces (3rd cut adds 3 pieces if it crosses both previous cuts)</li>
+                        <li><strong>4 cuts:</strong> 11 pieces (4th cut adds 4 pieces if it crosses all 3 previous cuts)</li>
+                    </ul>
+                    
+                    <strong style="display: block; margin-top: 20px;">The Pattern:</strong>
+                    <p style="margin-top: 10px;">
+                        Each new cut adds as many pieces as the number of existing cuts it crosses, plus 1.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        To maximize: Make each new cut cross ALL previous cuts.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Starting pieces: 1<br>
+                        Add: 1 (1st cut)<br>
+                        Add: 2 (2nd cut crosses 1)<br>
+                        Add: 3 (3rd cut crosses 2)<br>
+                        Add: 4 (4th cut crosses 3)<br>
+                        <strong>Total: 1 + 1 + 2 + 3 + 4 = 11 pieces</strong>
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The General Formula:</strong> With <em>n</em> cuts, the maximum number of pieces is:
+                    <br><br>
+                    <code>1 + 1 + 2 + 3 + ... + n = 1 + n(n+1)/2</code>
+                    <br><br>
+                    For n=4: 1 + (4×5)/2 = 1 + 10 = 11 ✓
+                    <br><br>
+                    <strong>Connection to triangular numbers:</strong> This is 1 plus the <em>n</em>th triangular number!
+                    <br><br>
+                    With 10 cuts: 1 + 55 = 56 pieces<br>
+                    With 100 cuts: 1 + 5050 = 5051 pieces!
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Generalize from small cases." Understanding the pattern for 
+                    1, 2, 3 cuts makes the answer for 4 (or 100!) cuts obvious.
+                </div>
+            </div>
+        </div>
+
+        <div class="progress" id="progress">
+            Questions answered: <span id="answered">0</span> / 8
+        </div>
+
+        <div class="footer">
+            Year 9 MYP Mathematics - Set 2 | Pattern Recognition & Mathematical Thinking | Pólya Method
+        </div>
+    </div>
+
+    <script>
+        let answeredCount = 0;
+
+        function revealAnswer(questionNum) {
+            const answerDiv = document.getElementById('answer' + questionNum);
+            const button = event.target;
+            
+            if (!answerDiv.classList.contains('show')) {
+                answerDiv.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.style.background = '#757575';
+                answeredCount++;
+                updateProgress();
+                
+                // Smooth scroll to answer
+                setTimeout(() => {
+                    answerDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                answerDiv.classList.remove('show');
+                button.textContent = 'Reveal Answer';
+                button.style.background = '#f5576c';
+                answeredCount--;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('answered').textContent = answeredCount;
+        }
+    </script>
+</body>
+</html>
+
